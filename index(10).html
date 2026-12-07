@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="फ्री हिंदी डॉक्यूमेंट्री प्लानर और नैरेशन स्टूडियो"><title>AI Documentary Maker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--text:#f3f6fb;--muted:#aab7ca;--accent:#e6ad55;--line:#2a3a52}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2e,#080d17);color:var(--text);font:16px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header,main,footer{max-width:900px;margin:auto}header{padding:22px 18px 12px}h1{font-size:27px;margin:0 0 6px}h2{font-size:20px;margin:0 0 10px}p{line-height:1.55}.sub,.note{color:var(--muted)}.note{font-size:13px}
+main{padding:0 14px 40px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-weight:650;margin:12px 0 7px}input,textarea,select{width:100%;padding:13px;border-radius:10px;border:1px solid #40516b;background:#0c1524;color:white;font:inherit}textarea{min-height:115px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:13px 16px;background:var(--accent);color:#201707;font-weight:800;font-size:15px;width:100%;margin-top:12px}.btn.secondary{background:#263851;color:#f3f6fb;border:1px solid #425875}.btn.small{width:auto;margin:5px 5px 0 0;padding:9px 12px;font-size:13px}
+.pill{display:inline-block;background:#253751;color:#dce8f8;border-radius:30px;padding:5px 10px;font-size:12px;margin:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scene{border:1px solid var(--line);background:#0e1828;border-radius:12px;padding:13px;margin:10px 0}.scene h3{margin:0 0 7px;font-size:16px}.scene p{margin:7px 0;color:#dce5f2;font-size:14px}.scene b{color:var(--accent)}
+#output{display:none}.warn{background:#352817;border:1px solid #76552a;padding:12px;border-radius:10px;color:#ffdfaa;font-size:13px}.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-size:14px}.check input{width:auto;margin-top:4px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar .btn{flex:1;min-width:130px}.status{padding:10px;border-radius:10px;background:#102b28;border:1px solid #286354;color:#baf3df;font-size:13px}.scene-actions{display:flex;gap:7px;flex-wrap:wrap}.scene-actions button{width:auto}.scene p{overflow-wrap:anywhere}.clip-item{border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0;background:#0e1828}.clip-item .toolbar button{min-width:0}.clip-name{overflow-wrap:anywhere;font-size:14px}.provider-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.provider-box{background:#0e1828;border:1px solid var(--line);border-radius:12px;padding:12px}.provider-box label{margin-top:4px}.provider-box .btn{margin-top:10px}@media(max-width:520px){.provider-grid{grid-template-columns:1fr}}footer{padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><span class="pill">सिर्फ हिंदी • मोबाइल के लिए</span><h1>🎬 हिंदी AI डॉक्यूमेंट्री निर्माता</h1><p class="sub">जीवनी, भारत का इतिहास, इंजीनियरिंग, विज्ञान और अन्य विषयों पर डॉक्यूमेंट्री प्रोजेक्ट तैयार करें।</p></header>
+<main>
+<section class="card">
+<h2>नया डॉक्यूमेंट्री प्रोजेक्ट</h2>
+<label>डॉक्यूमेंट्री का टाइटल</label><input id="title" placeholder="जैसे: भारत के अंतरिक्ष कार्यक्रम की कहानी">
+<label>डॉक्यूमेंट्री की श्रेणी</label><select id="category">
+<option>जीवनी / महान व्यक्तित्व</option><option>भारत का इतिहास</option><option>इंजीनियरिंग और मेगा प्रोजेक्ट</option><option>विज्ञान और तकनीक</option><option>आविष्कार और खोज</option><option>भूगोल और सभ्यता</option><option>व्यापार और उद्योग</option><option>युद्ध और ऐतिहासिक घटनाएँ</option><option>शिक्षा और समाज</option><option>अन्य / मिश्रित विषय</option></select>
+<label>मुख्य कहानी / रिसर्च नोट्स</label><textarea id="story" placeholder="मुख्य घटनाएँ, तथ्य, तारीखें और उपलब्ध स्रोत लिखें..."></textarea>
+<div class="grid"><div><label>विजुअल स्टाइल</label><select id="style"><option>रियलिस्टिक 2D</option><option>रियलिस्टिक 3D</option><option>सिनेमैटिक डॉक्यूमेंट्री</option><option>2D + सिनेमैटिक मिश्रण</option><option>3D + सिनेमैटिक मिश्रण</option></select></div>
+<div><label>वीडियो अवधि</label><select id="duration"><option value="5">5 मिनट</option><option value="10" selected>10 मिनट</option><option value="15">15 मिनट</option><option value="20">20 मिनट</option></select></div></div>
+<label>डॉक्यूमेंट्री की भाषा</label><select id="language"><option value="hi-IN" selected>हिंदी (भारत)</option></select>
+<button class="btn" id="generateBtn" type="button" onclick="generate()">पूरा डॉक्यूमेंट्री प्लान तैयार करें</button>
+<p class="note">यह मुफ्त, ब्राउज़र-आधारित बिल्ड है। यह आपके नोट्स से सीन-प्लान बनाता है और डिवाइस की उपलब्ध हिंदी आवाज़ से नैरेशन पढ़ सकता है। क्लाउड AI इमेज/वीडियो जनरेशन इसमें शामिल नहीं है।</p>
+</section>
+<section class="card" id="aiMediaTools"><h2>✨ AI इमेज और वीडियो बनाएं</h2>
+<p class="note">अपनी पसंद की सेवा चुनें। हर दृश्य का प्रॉम्प्ट पहले कॉपी करें, फिर चुनी हुई सेवा में पेस्ट करें।</p>
+<div class="provider-grid">
+ <div class="provider-box"><h3>🖼️ इमेज जनरेशन</h3><label for="imageProvider">इमेज बनाने वाली सेवा</label><select id="imageProvider"><option value="chatgpt">ChatGPT Images</option><option value="gemini">Google Gemini</option><option value="bing">Microsoft Bing</option><option value="flow">Google Flow</option></select><button class="btn" type="button" onclick="openMediaProvider('image')">चुनी हुई सेवा खोलें</button></div>
+ <div class="provider-box"><h3>🎬 वीडियो जनरेशन</h3><label for="videoProvider">वीडियो बनाने वाली सेवा</label><select id="videoProvider"><option value="gemini">Google Gemini</option><option value="flow">Google Flow</option><option value="runway">Runway</option><option value="pika">Pika</option></select><button class="btn" type="button" onclick="openMediaProvider('video')">चुनी हुई सेवा खोलें</button></div>
+</div>
+<p class="note">ChatGPT से इमेज बनाई जा सकती है। OpenAI का Sora वीडियो उत्पाद 26 अप्रैल 2026 से उपलब्ध नहीं है, इसलिए उसे वीडियो जनरेटर के रूप में नहीं दिखाया गया है।</p>
+<p class="note">नोट: ये सेवाएँ सुरक्षा और लॉगिन के कारण अपने पेज/ऐप में खुलेंगी। GitHub वाली इस ऐप में सीधे जनरेशन कराने के लिए अलग सुरक्षित API सर्वर जोड़ना होगा।</p>
+<p class="note">इमेज/वीडियो डाउनलोड करने के बाद नीचे मोबाइल से वीडियो क्लिप जोड़ें।</p></section>
+
+<section class="card" id="mediaWorkflow"><h2>🎞️ ऐप के अंदर वीडियो क्लिप स्टूडियो</h2>
+<p class="note">अब आप अपने मोबाइल से बनाए हुए वीडियो क्लिप सीधे इसी ऐप में जोड़ सकते हैं, उनका प्रीव्यू देख सकते हैं और क्रम बदल सकते हैं। क्लिप आपके डिवाइस पर ही रहती हैं।</p>
+<label for="clipFiles">मोबाइल से वीडियो क्लिप चुनें</label><input id="clipFiles" type="file" accept="video/*" multiple>
+<div id="clipStatus" class="status" aria-live="polite">अभी कोई वीडियो क्लिप नहीं जोड़ी गई है।</div>
+<div id="clipList"></div>
+<div class="toolbar"><button class="btn secondary" type="button" onclick="previewClipSequence()">▶ क्लिप क्रम से चलाएं</button><button class="btn secondary" type="button" onclick="stopClipPreview()">■ प्रीव्यू रोकें</button><button class="btn secondary" type="button" onclick="clearClips()">सभी क्लिप हटाएं</button></div>
+<div id="clipPlayerWrap" style="display:none;margin-top:12px"><video id="clipPlayer" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:12px"></video><p class="note" id="clipNow"></p></div>
+<p class="warn">ज़रूरी बात: यह स्टूडियो क्लिप जोड़ने और प्रीव्यू करने के लिए है। अभी यह MP4 फाइलों को एक वीडियो में एक्सपोर्ट नहीं करता। ऐप के अंदर AI से नए वीडियो बनाने और MP4 एक्सपोर्ट के लिए सुरक्षित सर्वर/API तथा वीडियो रेंडरिंग इंजन जोड़ना बाकी है।</p>
+</section>
+<section class="card"><h2>Google / Azure TTS सेटअप</h2><p>क्लाउड आवाज़ इस्तेमाल करने के लिए एक सुरक्षित Cloudflare Worker सर्वर चाहिए। इस HTML में कोई API Key नहीं डालें। सर्वर फाइल और सेटअप के चरण अलग दिए गए हैं।</p><p class="note">Google: hi-IN-Neural2-A (महिला), hi-IN-Neural2-B (पुरुष)। Azure: hi-IN-SwaraNeural (महिला), hi-IN-MadhurNeural (पुरुष)। उपलब्धता/नाम प्रदाता के खाते और क्षेत्र के अनुसार जाँचें।</p></section>
+<section class="card"><h2>कॉपीराइट-सुरक्षित प्रोडक्शन सेटिंग</h2>
+<div class="warn">महत्वपूर्ण: कोई भी ऐप YouTube या अन्य प्लेटफॉर्म पर शून्य कॉपीराइट क्लेम की गारंटी नहीं दे सकता। नीचे की चेकलिस्ट जोखिम घटाने में मदद करती है, कानूनी गारंटी नहीं है।</div>
+<label class="check"><input type="checkbox" id="original" checked> स्क्रिप्ट और नैरेशन मौलिक रखें; स्रोतों से सीधे कॉपी न करें।</label>
+<label class="check"><input type="checkbox" id="assets" checked> केवल स्वयं-निर्मित, स्पष्ट लाइसेंस वाले, या पब्लिक-डोमेन दृश्य/फुटेज इस्तेमाल करें।</label>
+<label class="check"><input type="checkbox" id="music" checked> संगीत और साउंड इफेक्ट के लिए व्यावसायिक उपयोग की अनुमति वाला लाइसेंस जाँचें।</label>
+<label class="check"><input type="checkbox" id="likeness" checked> वास्तविक व्यक्तियों के नाम/चेहरे का उपयोग तथ्यात्मक और गैर-भ्रामक संदर्भ में करें; AI से बने दृश्य को असली ऐतिहासिक फुटेज बताकर पेश न करें।</label>
+<label class="check"><input type="checkbox" id="records" checked> हर इमेज, वीडियो, संगीत और वॉइस फाइल का स्रोत, लाइसेंस और डाउनलोड तारीख रिकॉर्ड करें।</label>
+</section>
+<section class="card"><h2>हिंदी नैरेशन स्टूडियो</h2><p class="note">यहाँ आपके मोबाइल/ब्राउज़र में उपलब्ध हिंदी आवाज़ें दिखाई जाएँगी। पुरुष/महिला प्रोफ़ाइल पिच को अधिक अलग रखती है और गंभीर डॉक्यूमेंट्री मोड गति धीमी करता है। असली आवाज़ का रंग डिवाइस की TTS आवाज़ पर निर्भर है।</p>
+<label>आवाज़ सेवा चुनें</label><select id="ttsProvider" onchange="updateTTSProvider()"><option value="device">मोबाइल की आवाज़ (डिवाइस)</option><option value="google">Google Cloud TTS</option><option value="azure">Microsoft Azure Neural TTS</option></select>
+<label>क्लाउड TTS सर्वर URL</label><input id="ttsEndpoint" type="url" placeholder="Cloudflare Worker URL यहाँ डालें (सेटअप के बाद)">
+<p class="note" id="cloudHelp">Google/Azure चुनने पर सुरक्षित TTS सर्वर URL आवश्यक होगा। API Key इस वेबसाइट में नहीं रखी जाती।</p>
+<label>आवाज़ का प्रकार</label><select id="voiceStyle" onchange="applyVoiceProfile()"><option value="male">पुरुष आवाज़</option><option value="female">महिला आवाज़</option></select>
+<label>आवाज़ का अंदाज़</label><select id="voiceTone" onchange="applyVoiceProfile()"><option value="light">हल्की और नरम</option><option value="normal" selected>सामान्य और स्पष्ट</option><option value="heavy">भारी और दमदार</option><option value="deep">गंभीर डॉक्यूमेंट्री</option></select>
+<label>हिंदी आवाज़ (आपके डिवाइस से)</label><select id="voice"><option value="">पहली उपलब्ध हिंदी आवाज़</option></select>
+<div class="grid"><div><label>बोलने की गति</label><select id="rate"><option value="0.8">धीमी (0.8×)</option><option value="0.9">थोड़ी धीमी (0.9×)</option><option value="1" selected>सामान्य (1×)</option><option value="1.1">थोड़ी तेज़ (1.1×)</option></select></div><div><label>आवाज़ की गहराई</label><select id="pitch"><option value="0.55">बहुत गहरी</option><option value="0.65">गहरी पुरुष</option><option value="0.78">पुरुष सामान्य</option><option value="0.95">मध्यम</option><option value="1" selected>सामान्य</option><option value="1.25">ऊँची महिला</option><option value="1.4">महिला सामान्य</option><option value="1.55">बहुत ऊँची</option></select></div></div>
+<div class="toolbar"><button class="btn secondary" onclick="previewVoice()">▶ चुनी आवाज़ का नमूना सुनें</button><button class="btn" onclick="speakAll()">पूरा नैरेशन सुनें</button></div><div class="toolbar"><button class="btn secondary" onclick="pauseSpeech()">रोकें / जारी रखें</button><button class="btn secondary" onclick="stopSpeech()">■ बंद करें</button></div><p id="speechStatus" class="note" aria-live="polite">नैरेशन प्रोजेक्ट बनने के बाद उपलब्ध होगा।</p><p class="note">ध्यान दें: यह ब्राउज़र आपके मोबाइल की हिंदी TTS आवाज़ इस्तेमाल करता है। पिच और गति में स्पष्ट बदलाव किए गए हैं, लेकिन आवाज़ का असली भारीपन/टिंबर डिवाइस की TTS आवाज़ पर निर्भर है। असली अलग पुरुष/महिला आवाज़ के लिए अलग हिंदी TTS वॉइस इंस्टॉल करनी होगी।</p></section>
+<section class="card" id="output"><h2>आपका प्रोजेक्ट</h2><div id="summary"></div><div class="toolbar"><button class="btn small" onclick="downloadTxt()">TXT डाउनलोड</button><button class="btn small secondary" onclick="downloadJson()">JSON डाउनलोड</button><button class="btn small secondary" onclick="copyAll()">कॉपी करें</button><button class="btn small secondary" onclick="saveProject()">मोबाइल में सेव</button></div><label class="btn secondary" style="display:block;text-align:center;cursor:pointer">JSON प्रोजेक्ट इम्पोर्ट करें<input id="importFile" type="file" accept="application/json,.json" style="display:none" onchange="importProject(event)"></label><p id="saved" class="note"></p><div id="scenes"></div></section>
+<section class="card"><h2>इस बिल्ड में</h2><p>✓ जीवनी, इतिहास, इंजीनियरिंग सहित कई श्रेणियाँ</p><p>✓ रियलिस्टिक 2D, रियलिस्टिक 3D और सिनेमैटिक स्टाइल</p><p>✓ सीन-वाइज इमेज और वीडियो प्रॉम्प्ट</p><p>✓ नैरेशन, संगीत और अधिकार-जाँच नोट्स</p><p>✓ डिवाइस की उपलब्ध आवाज़ से नैरेशन प्लेबैक</p><p>✓ ब्राउज़र में प्रोजेक्ट सेव/लोड और JSON इम्पोर्ट</p><p class="note">AI इमेज/वीडियो जनरेशन, डाउनलोड करने योग्य वॉइस फाइल और MP4 रेंडरिंग अभी शामिल नहीं हैं। इन्हें जोड़ने के लिए अलग मीडिया इंजन/API या स्थानीय वीडियो एडिटर चाहिए।</p></section>
+</main><footer>ड्राफ्ट को प्रकाशित करने से पहले तारीखों, दावों और स्रोतों की तथ्य-जाँच करें। कॉपीराइट स्थिति हर एसेट के वास्तविक लाइसेंस पर निर्भर करती है।</footer>
+<script>
+let project=null, speechQueue=[], speechIndex=0, isGenerating=false, lastGenerateAt=0, cloudAudio=null;
+const APP_BUILD='hi-only-inapp-clip-studio-v8';
+function hindiVoices(){if(!('speechSynthesis' in window))return [];return speechSynthesis.getVoices().filter(v=>/^hi([_-]|$)/i.test(v.lang||''));}
+function loadVoices(){const el=document.getElementById('voice');if(!el||!('speechSynthesis' in window))return;const old=el.value;const vs=hindiVoices();el.innerHTML='<option value="">पहली उपलब्ध हिंदी आवाज़</option>';vs.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')';el.appendChild(o)});if(old&&vs.some(v=>v.voiceURI===old))el.value=old;document.getElementById('speechStatus').textContent=vs.length?'केवल '+vs.length+' हिंदी आवाज़ उपलब्ध मिलीं।':'इस डिवाइस में अभी हिंदी Text-to-Speech आवाज़ नहीं मिली। मोबाइल की Text-to-Speech सेटिंग में हिंदी आवाज़ डाउनलोड करें।';}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function selectedVoice(){const vs=hindiVoices(),id=document.getElementById('voice').value;return id?vs.find(v=>v.voiceURI===id)||null:(vs.find(v=>/^hi-IN$/i.test(v.lang))||vs[0]||null);}
+function applyVoiceProfile(){const style=document.getElementById('voiceStyle').value,tone=document.getElementById('voiceTone').value;const presets={male:{light:0.88,normal:0.72,heavy:0.62,deep:0.55},female:{light:1.55,normal:1.42,heavy:1.30,deep:1.20}};const rates={light:1,normal:0.96,heavy:0.88,deep:0.82};document.getElementById('pitch').value=String(presets[style][tone]);document.getElementById('rate').value=String(rates[tone]);}
+
+function openMediaProvider(kind){
+ const imageUrls={chatgpt:'https://chatgpt.com/',gemini:'https://gemini.google.com/app',bing:'https://www.bing.com/images/create',flow:'https://labs.google/fx/tools/flow'};
+ const videoUrls={gemini:'https://gemini.google.com/app',flow:'https://labs.google/fx/tools/flow',runway:'https://runwayml.com/',pika:'https://pika.art/'};
+ const select=document.getElementById(kind==='image'?'imageProvider':'videoProvider');
+ const url=(kind==='image'?imageUrls:videoUrls)[select.value];
+ if(url)window.open(url,'_blank','noopener,noreferrer');
+}
+
+function updateTTSProvider(){const p=document.getElementById('ttsProvider').value,cloud=p!=='device';document.getElementById('ttsEndpoint').disabled=!cloud;document.getElementById('cloudHelp').textContent=cloud?'क्लाउड आवाज़ चलाने के लिए Cloudflare Worker का URL डालें। Google/Azure की Key सुरक्षित सर्वर में रखी जाएगी।':'डिवाइस मोड आपके मोबाइल में इंस्टॉल हिंदी आवाज़ इस्तेमाल करता है।';}
+async function speakText(text,onend){const provider=document.getElementById('ttsProvider').value;if(provider!=='device'){const endpoint=document.getElementById('ttsEndpoint').value.trim();if(!endpoint){document.getElementById('speechStatus').textContent='पहले सुरक्षित TTS सर्वर URL डालें। नीचे दिए सेटअप निर्देश देखें।';return;}try{document.getElementById('speechStatus').textContent='क्लाउड से हिंदी आवाज़ तैयार हो रही है…';const res=await fetch(endpoint.replace(/\/$/,'')+'/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider,gender:document.getElementById('voiceStyle').value,text})});if(!res.ok)throw new Error(await res.text());const data=await res.json();if(!data.audioContent)throw new Error('ऑडियो नहीं मिला');const raw=atob(data.audioContent),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);const blob=new Blob([bytes],{type:'audio/mpeg'});if(cloudAudio){cloudAudio.pause();cloudAudio=null;}cloudAudio=new Audio(URL.createObjectURL(blob));cloudAudio.onended=()=>{URL.revokeObjectURL(cloudAudio.src);cloudAudio=null;onend&&onend();};cloudAudio.onerror=()=>{document.getElementById('speechStatus').textContent='क्लाउड ऑडियो चल नहीं पाया।';};await cloudAudio.play();return;}catch(e){document.getElementById('speechStatus').textContent='क्लाउड TTS में समस्या: '+(e.message||'सर्वर जाँचें');return;}}
+if(!('speechSynthesis' in window)){alert('इस ब्राउज़र में वॉइस सुविधा उपलब्ध नहीं है। Chrome में खोलकर देखें।');return;}const v=selectedVoice();if(!v){document.getElementById('speechStatus').textContent='हिंदी आवाज़ उपलब्ध नहीं है। मोबाइल की Text-to-Speech सेटिंग में हिंदी आवाज़ डाउनलोड करें।';return;}const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.voice=v;u.rate=Number(document.getElementById('rate').value)||1;u.pitch=Number(document.getElementById('pitch').value)||1;u.onend=()=>onend&&onend();u.onerror=()=>{document.getElementById('speechStatus').textContent='आवाज़ चलाने में समस्या आई। दूसरी हिंदी आवाज़ चुनकर देखें।';};speechSynthesis.speak(u);}
+function previewVoice(){stopSpeech();speakText('नमस्कार! आप सुन रहे हैं हिंदी डॉक्यूमेंट्री नैरेशन का नमूना। इतिहास, विज्ञान और रोचक कहानियों को साफ़ और प्रभावशाली आवाज़ में सुनिए।',()=>document.getElementById('speechStatus').textContent='आवाज़ का नमूना पूरा हुआ।');}
+function speakScene(i){if(!project||!project.scenes[i])return;stopSpeech();document.getElementById('speechStatus').textContent='दृश्य '+(i+1)+' का नैरेशन चल रहा है…';speakText(project.scenes[i].narration,()=>document.getElementById('speechStatus').textContent='दृश्य '+(i+1)+' पूरा हुआ।');}
+function speakAll(){if(!project){alert('पहले डॉक्यूमेंट्री प्लान तैयार करें।');return;}stopSpeech();speechQueue=project.scenes.map(s=>s.narration);speechIndex=0;playNext();}
+function playNext(){if(speechIndex>=speechQueue.length){document.getElementById('speechStatus').textContent='पूरा नैरेशन समाप्त हुआ।';return;}const current=speechIndex+1;document.getElementById('speechStatus').textContent='दृश्य '+current+'/'+speechQueue.length+' चल रहा है…';speakText(speechQueue[speechIndex],()=>{speechIndex++;playNext();});}
+function pauseSpeech(){if(cloudAudio){if(cloudAudio.paused)cloudAudio.play();else cloudAudio.pause();return;}if(!('speechSynthesis' in window))return;if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause();}
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel();if(cloudAudio){cloudAudio.pause();cloudAudio=null;}speechQueue=[];speechIndex=0;document.getElementById('speechStatus').textContent='नैरेशन बंद किया गया।';}
+function renderProject(){if(!project)return;document.getElementById('summary').innerHTML=`<p><b>${clean(project.title)}</b> <span class="pill">${clean(project.category)}</span><span class="pill">${clean(project.style)}</span><span class="pill">${project.scenes.length} दृश्य</span></p><p class="note">${clean(project.rights_notice||'')}</p>`;document.getElementById('scenes').innerHTML=project.scenes.map((s,i)=>`<article class="scene"><h3>दृश्य ${s.number}: ${clean(s.beat)}</h3><p><b>वॉइसओवर:</b> ${clean(s.narration)}</p><p><b>इमेज प्रॉम्प्ट:</b> ${clean(s.image_prompt)}</p><p><b>वीडियो प्रॉम्प्ट:</b> ${clean(s.video_prompt)}</p><div class="scene-actions"><button class="btn small" onclick="speakScene(${i})">▶ यह दृश्य सुनें</button><button class="btn small secondary" onclick="copyPrompt(${i}, 'image_prompt')">इमेज प्रॉम्प्ट कॉपी</button><button class="btn small secondary" onclick="copyPrompt(${i}, 'video_prompt')">वीडियो प्रॉम्प्ट कॉपी</button></div></article>`).join('');document.getElementById('output').style.display='block';}
+function copyPrompt(i,key){if(project&&project.scenes[i])copyText(project.scenes[i][key]||'');}
+function copyText(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('कॉपी हो गया।')).catch(()=>alert('कॉपी नहीं हो पाया।'));else alert('आपका ब्राउज़र कॉपी की अनुमति नहीं देता।');}
+function importProject(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);if(!p.title||!Array.isArray(p.scenes))throw Error('invalid');project=p;renderProject();document.getElementById('saved').textContent='प्रोजेक्ट इम्पोर्ट हो गया।';}catch(_){alert('यह मान्य Documentary Maker JSON फाइल नहीं है।');}};r.readAsText(f);e.target.value='';}
+function restoreProject(){try{const p=JSON.parse(localStorage.getItem('adm_v3'));if(p&&p.title&&Array.isArray(p.scenes)){project=p;renderProject();document.getElementById('saved').textContent='पिछला सेव किया हुआ प्रोजेक्ट लोड हुआ।';}}catch(e){}}
+
+function clean(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function generate(){
+const now=Date.now();
+if(isGenerating || now-lastGenerateAt<1200)return;
+const generateBtn=document.getElementById('generateBtn');
+const titleInput=document.getElementById('title').value.trim(), storyInput=document.getElementById('story').value.trim();
+if(!titleInput||!storyInput){alert('टाइटल और कहानी भरें।');return;}
+isGenerating=true;lastGenerateAt=now;
+if(generateBtn){generateBtn.disabled=true;generateBtn.textContent='डॉक्यूमेंट्री तैयार हो रही है…';}
+try {
+let title=titleInput,story=storyInput;
+document.getElementById('output').style.display='none';
+document.getElementById('scenes').replaceChildren();
+let category=document.getElementById('category').value,style=document.getElementById('style').value,duration=+document.getElementById('duration').value,language='हिंदी (भारत)';
+// केवल यूज़र के दिए अलग-अलग वाक्यों से दृश्य बनाएं; कमी होने पर एक ही सामान्य पंक्ति दोहराएँ नहीं।
+let seenFacts=new Set();
+let facts=story.split(/[।.!?\n]+/).map(x=>x.trim()).filter(x=>{let k=x.replace(/\s+/g,' ').toLocaleLowerCase('hi');if(!x||seenFacts.has(k))return false;seenFacts.add(k);return true;});
+if(!facts.length)facts=[story];
+let targetScenes=Math.max(1,Math.min(24,Math.round(duration*1.5)));
+let n=Math.min(targetScenes,facts.length);
+let beats=['परिचय और पृष्ठभूमि','मुख्य जानकारी','महत्वपूर्ण घटना','चुनौती और मोड़','विकास और प्रक्रिया','प्रमुख उपलब्धि','प्रभाव और वर्तमान स्थिति','निष्कर्ष'];
+let scenes=[];
+for(let i=0;i<n;i++){
+let beat=beats[Math.min(beats.length-1,Math.floor(i*beats.length/n))];
+let fact=facts[i];
+let narration=`${title}। ${beat}। ${fact}`;
+let image=`${title} पर ${style} शैली का डॉक्यूमेंट्री दृश्य। विषय: ${category}। दृश्य का आधार: ${fact}। केवल दिए गए तथ्य के अनुरूप दृश्य दिखाएँ; अज्ञात ऐतिहासिक विवरण न गढ़ें। संतुलित रचना, प्राकृतिक रोशनी, 16:9 अनुपात, कोई लिखा हुआ टेक्स्ट या वॉटरमार्क नहीं। AI से बने दृश्य को असली ऐतिहासिक फोटो न बताएं।`;
+let video=`${title} पर ${style} शैली का 5 से 8 सेकंड का डॉक्यूमेंट्री वीडियो दृश्य। इस दृश्य का एकमात्र तथ्यात्मक आधार: ${fact}। कैमरा धीरे-धीरे पैन करे, हल्की स्वाभाविक गति हो, 16:9 अनुपात। दिए गए संदर्भ से बाहर तथ्य या दृश्य न गढ़ें।`;
+scenes.push({number:i+1,beat,narration,image_prompt:image,video_prompt:video});}
+let rights={original_script:document.getElementById('original').checked,licensed_or_public_domain_visuals:document.getElementById('assets').checked,commercially_permitted_music:document.getElementById('music').checked,non_misleading_person_depiction:document.getElementById('likeness').checked,asset_license_log:document.getElementById('records').checked};
+project={title,category,style,duration_minutes:duration,language,source_story:story,scenes,voiceover_direction:`${language} में स्पष्ट, गंभीर और स्वाभाविक डॉक्यूमेंट्री नैरेशन; तथ्यात्मक दावों के बाद स्रोत/संदर्भ संपादन में जोड़ें।`,music_direction:'लाइसेंस-प्राप्त हल्का सिनेमैटिक इंस्ट्रुमेंटल; संवाद के नीचे संगीत धीमा रखें।',copyright_checklist:rights,rights_notice:'कॉपीराइट क्लेम-मुक्त होने की गारंटी नहीं। हर एसेट का लाइसेंस और उपयोग-अधिकार अलग से सत्यापित करें।'};
+renderProject();document.getElementById('saved').textContent=`आपके नोट्स से ${scenes.length} अलग दृश्य बने हैं। अधिक दृश्य चाहिए तो कहानी में अलग-अलग तथ्य/वाक्य जोड़ें।`;document.getElementById('output').scrollIntoView({behavior:'smooth'});
+} finally {isGenerating=false;if(generateBtn){generateBtn.disabled=false;generateBtn.textContent='पूरा डॉक्यूमेंट्री प्लान तैयार करें';}}}
+function allText(){return project?`${project.title}\\nश्रेणी: ${project.category}\\nस्टाइल: ${project.style}\\n\\n${project.source_story}\\n\\n${project.scenes.map(s=>`दृश्य ${s.number}: ${s.beat}\\nवॉइसओवर: ${s.narration}\\nइमेज: ${s.image_prompt}\\nवीडियो: ${s.video_prompt}`).join('\\n\\n')}\\n\\n${project.voiceover_direction}\\n${project.music_direction}\\n${project.rights_notice}`:''}
+function dl(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function downloadTxt(){if(project)dl('documentary-project.txt',allText(),'text/plain;charset=utf-8')}
+function downloadJson(){if(project)dl('documentary-project.json',JSON.stringify(project,null,2),'application/json')}
+function copyAll(){if(project)navigator.clipboard.writeText(allText()).then(()=>alert('कॉपी हो गया।')).catch(()=>alert('TXT डाउनलोड करें।'))}
+function saveProject(){if(project){try{localStorage.setItem('adm_v3',JSON.stringify(project));document.getElementById('saved').textContent='प्रोजेक्ट इस ब्राउज़र में सेव हुआ।';}catch(e){document.getElementById('saved').textContent='स्टोरेज भर गया है। JSON डाउनलोड करके सुरक्षित रखें।';}}}
+let localClips=[];let clipPlayIndex=0;let clipObjectUrl=null;
+const clipInput=document.getElementById('clipFiles');
+if(clipInput)clipInput.addEventListener('change',e=>{const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith('video/'));files.forEach(file=>localClips.push({file,name:file.name,size:file.size}));renderClips();e.target.value='';});
+function renderClips(){const list=document.getElementById('clipList'),status=document.getElementById('clipStatus');if(!list||!status)return;status.textContent=localClips.length?`${localClips.length} वीडियो क्लिप ऐप में जोड़ी गई हैं।`:'अभी कोई वीडियो क्लिप नहीं जोड़ी गई है।';list.innerHTML=localClips.map((c,i)=>`<div class="clip-item"><div class="clip-name"><b>क्लिप ${i+1}:</b> ${clean(c.name)} <span class="pill">${(c.size/1048576).toFixed(1)} MB</span></div><div class="toolbar"><button class="btn small secondary" onclick="playOneClip(${i})">प्रीव्यू</button><button class="btn small secondary" onclick="moveClip(${i},-1)" ${i===0?'disabled':''}>ऊपर</button><button class="btn small secondary" onclick="moveClip(${i},1)" ${i===localClips.length-1?'disabled':''}>नीचे</button><button class="btn small secondary" onclick="removeClip(${i})">हटाएं</button></div></div>`).join('');}
+function releaseClipUrl(){if(clipObjectUrl){URL.revokeObjectURL(clipObjectUrl);clipObjectUrl=null;}}
+function playOneClip(i){if(!localClips[i])return;const wrap=document.getElementById('clipPlayerWrap'),v=document.getElementById('clipPlayer');releaseClipUrl();clipObjectUrl=URL.createObjectURL(localClips[i].file);v.src=clipObjectUrl;wrap.style.display='block';document.getElementById('clipNow').textContent=`क्लिप ${i+1}: ${localClips[i].name}`;clipPlayIndex=i;v.onended=()=>{if(clipSequenceActive){clipPlayIndex++;playSequenceNext();}};v.play().catch(()=>document.getElementById('clipNow').textContent='वीडियो चलाने के लिए प्ले दबाएं।');}
+let clipSequenceActive=false;
+function previewClipSequence(){if(!localClips.length){alert('पहले मोबाइल से वीडियो क्लिप जोड़ें।');return;}clipSequenceActive=true;clipPlayIndex=0;playSequenceNext();}
+function playSequenceNext(){if(!clipSequenceActive)return;if(clipPlayIndex>=localClips.length){clipSequenceActive=false;document.getElementById('clipNow').textContent='सभी क्लिप का प्रीव्यू पूरा हुआ।';return;}playOneClip(clipPlayIndex);}
+function stopClipPreview(){clipSequenceActive=false;const v=document.getElementById('clipPlayer');if(v){v.pause();v.removeAttribute('src');v.load();}releaseClipUrl();document.getElementById('clipNow').textContent='प्रीव्यू रोक दिया गया।';}
+function moveClip(i,d){const j=i+d;if(j<0||j>=localClips.length)return;[localClips[i],localClips[j]]=[localClips[j],localClips[i]];renderClips();}
+function removeClip(i){localClips.splice(i,1);renderClips();}
+function clearClips(){stopClipPreview();localClips=[];renderClips();}
+restoreProject();
+updateTTSProvider();
+applyVoiceProfile();
+document.documentElement.dataset.build=APP_BUILD;
+</script></body></html>
