@@ -1,0 +1,11 @@
+{
+  "name": "AI Documentary Maker",
+  "short_name": "Doc Maker",
+  "description": "हिंदी डॉक्यूमेंट्री प्लानर और नैरेशन स्टूडियो",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827"
+}
